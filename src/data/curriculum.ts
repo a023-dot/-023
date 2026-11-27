@@ -1,4 +1,4 @@
-export type TrackId = 'math1' | 'math2' | 'geometry';
+export type TrackId = 'math1' | 'math2' | 'calculus' | 'geometry';
 
 export interface LearningStage {
   id: string;
@@ -38,21 +38,27 @@ export const TRACK_INFO: Record<
 > = {
   math1: {
     title: '수학 I',
-    subtitle: '2026 고2 핵심 대수·함수',
+    subtitle: '고2 1학기 핵심 대수·함수',
     description:
       '지수·로그함수, 삼각함수, 수열까지 고2에서 처음 만나는 비선형 함수와 규칙의 언어를 다룹니다.',
   },
   math2: {
     title: '수학 II',
-    subtitle: '2026 고2~고3 미적분의 뼈대',
+    subtitle: '고2 2학기 다항함수 미적분',
     description:
-      '함수의 극한과 연속, 미분계수, 정적분을 통해 "순간적인 변화"와 "누적된 양"을 연결합니다.',
+      '함수의 극한과 연속, 다항함수의 미분계수, 정적분을 통해 순간 변화와 누적 넓이를 연결합니다.',
+  },
+  calculus: {
+    title: '미적분 (고3 핵심)',
+    subtitle: '고3 선택 · 초월함수 미적분',
+    description:
+      '고3에서 배우는 수열의 극한과 등비급수, 지수·로그·삼각함수의 미분과 치환·부분적분을 정복합니다.',
   },
   geometry: {
-    title: '기하 정복',
-    subtitle: '도형이 막막할 때 보는 직관 노트',
+    title: '기하 정복 (고3 핵심)',
+    subtitle: '고3 선택 · 도형·이차곡선·벡터',
     description:
-      '사인·코사인법칙부터 이차곡선, 평면벡터까지 공식 암기 대신 눈으로 보며 도형 감각을 깨웁니다.',
+      '고3 기하의 꽃인 이차곡선·평면벡터와 도형 해석 필수 무기인 사인·코사인법칙을 눈으로 깨칩니다.',
   },
 };
 
@@ -145,10 +151,10 @@ export const MATH_UNITS: MathUnit[] = [
       {
         id: 'stage-1',
         label: '1단계 · 직관 잡기',
-        heading: '단위원 위의 점을 돌리면 사인 파동이 저절로 그려집니다',
-        body: '왼쪽 반지름이 $1$인 원 위에서 각도 $\\theta$를 돌려보세요. 점 $P$의 $y$좌표(세로 높이)가 그대로 오른쪽 파란 점의 높이가 됩니다. 각도가 $90^\\circ(\\frac{\\pi}{2})$일 때 높이가 가장 높은 $1$이 되고, $180^\\circ(\\pi)$에서 다시 $0$으로 내려옵니다.',
-        formula: 'P(\\cos\\theta,\\, \\sin\\theta) \\quad (\\text{반지름 } r=1\\text{인 단위원}) ',
-        tip: '특수각 $30^\\circ(\\frac{\\pi}{6}),\\; 45^\\circ(\\frac{\\pi}{4}),\\; 60^\\circ(\\frac{\\pi}{3})$ 버튼을 눌러 높이 변화를 확인해 보세요.',
+        heading: '원 위의 점 위치가 그대로 sin(세로), cos(가로), tan(접선) 그래프가 됩니다',
+        body: '시뮬레이터 상단 탭에서 sin · cos · tan 을 번갈아 선택해 보세요. sin은 원 위 점 P의 세로 높이, cos은 가로 좌표를 90° 세운 길이, tan는 원 오른쪽에 붙인 접선(x=1)과 만나는 세로 길이가 그대로 파동으로 펼쳐집니다.',
+        formula: 'P(\\cos\\theta,\\, \\sin\\theta), \\quad \\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} \\;(\\text{접선 } x=1\\text{ 위의 높이})',
+        tip: '특수각 30°, 45°, 60°, 90° 버튼을 눌러 각 함수의 점선 연결이 어떻게 맞물리는지 확인해 보세요.',
       },
       {
         id: 'stage-2',
@@ -447,9 +453,9 @@ export const MATH_UNITS: MathUnit[] = [
   {
     id: 'law-sin-cos',
     track: 'geometry',
-    trackLabel: '기하 정복',
+    trackLabel: '기하 정복 (고3)',
     unitNumber: '07',
-    gradeHint: '기하 핵심 · 수능 빈출 1순위',
+    gradeHint: '고3 기하 기초 · 도형 필수 1순위',
     title: '사인법칙과 코사인법칙',
     subtitle: '어려운 도형 문제를 단 두 개의 삼각형 공식으로 푸는 열쇠',
     intuition:
@@ -509,9 +515,9 @@ export const MATH_UNITS: MathUnit[] = [
   {
     id: 'conics',
     track: 'geometry',
-    trackLabel: '기하 정복',
+    trackLabel: '기하 정복 (고3)',
     unitNumber: '08',
-    gradeHint: '고3 기하 · 이차곡선 핵심',
+    gradeHint: '고3 기하 개념 · 이차곡선',
     title: '이차곡선: 포물선 · 타원 · 쌍곡선',
     subtitle: '방정식 외우기 전에 "거리의 약속"부터 눈으로 보기',
     intuition:
@@ -571,9 +577,9 @@ export const MATH_UNITS: MathUnit[] = [
   {
     id: 'vectors',
     track: 'geometry',
-    trackLabel: '기하 정복',
+    trackLabel: '기하 정복 (고3)',
     unitNumber: '09',
-    gradeHint: '고3 기하 · 벡터 핵심',
+    gradeHint: '고3 기하 개념 · 평면벡터',
     title: '평면벡터와 내적',
     subtitle: '크기와 방향을 가진 화살표, 그리고 "같은 방향 성분의 곱"',
     intuition:
@@ -627,6 +633,197 @@ export const MATH_UNITS: MathUnit[] = [
         correctIndex: 1,
         explanation:
           '내적 $\\vec{a}\\cdot\\vec{b} = 3 \\times 2 \\times \\cos 60^\\circ = 3$입니다. $|\\vec{a}-\\vec{b}|^2 = |\\vec{a}|^2 - 2(\\vec{a}\\cdot\\vec{b}) + |\\vec{b}|^2 = 9 - 6 + 4 = 7$이므로 구하는 길이는 $\\sqrt{7}$입니다.',
+      },
+    ],
+  },
+  {
+    id: 'series-limit',
+    track: 'calculus',
+    trackLabel: '미적분 (고3)',
+    unitNumber: '10',
+    gradeHint: '고3 미적분 개념 · 첫 단원',
+    title: '수열의 극한과 등비급수',
+    subtitle: '무한히 더해도 하나의 값으로 멈추는 수렴 조건',
+    intuition:
+      '수열이 끝없이 갈 때 한 값으로 모이는 것이 수열의 극한이고, 그 항들을 무한히 전부 더한 것이 급수입니다. 공비가 $-1$과 $1$ 사이에 있어야 무한히 더해도 숫자가 폭발하지 않고 딱 멈춥니다.',
+    engineeringAnalogy:
+      '공이 바닥에 튀어오를 때 매번 $0.6$배 높이로 줄어들면 무한히 튀어도 총 이동 거리는 유한한 값이 됩니다. 전자회로의 감쇠 진동 계산도 같은 등비급수 원리예요.',
+    keyFormulas: [
+      {label: '등비수열 수렴 조건', math: '-1 < r \\le 1 \\quad (r=1\\text{ 포함})'},
+      {label: '등비급수 수렴 조건', math: '-1 < r < 1 \\text{ 또는 } a_1 = 0'},
+      {label: '무한등비급수의 합', math: '\\sum_{n=1}^{\\infty} a_1 r^{n-1} = \\frac{a_1}{1 - r} \\quad (|r| < 1)'},
+    ],
+    stages: [
+      {
+        id: 'stage-1',
+        label: '1단계 · 직관 잡기',
+        heading: '공비 $r$의 절댓값이 $1$보다 작아야 항이 $0$으로 꺼지면서 합이 멈춥니다',
+        body: '시뮬레이터에서 $r=0.6$과 $r=1.0$, $r=1.1$ 버튼을 차례로 눌러 보세요. $r=0.6$일 때는 각 막대 $a_n$이 빠르게 $0$에 가까워지며 초록색 누적 합 $S_n$이 빨간 점선 목표값($5.00$)에 수렴합니다. 반면 $r=1.0$이면 똑같은 $2$를 끝없이 더하므로 합이 무한히 커집니다.',
+        formula: '\\sum_{n=1}^{\\infty} a_n = \\lim_{n\\to\\infty} S_n \\implies \\text{수렴하면 반드시 } \\lim_{n\\to\\infty} a_n = 0',
+        tip: '수열의 극한은 $r=1$일 때 수렴하지만, 급수는 $1$을 계속 더하면 터지므로 $r=1$에서 발산합니다!',
+      },
+      {
+        id: 'stage-2',
+        label: '2단계 · 공식 연결',
+        heading: '고2 때 배운 등비수열 합 공식에서 $n\\to\\infty$만 보내면 끝',
+        body: '등비수열 합 공식 $S_n = \\frac{a_1(1 - r^n)}{1 - r}$에서 $|r| < 1$이면 $n$이 무한대로 갈 때 $r^n$ 부분이 $0$으로 사라집니다. 그래서 남는 깔끔한 식이 바로 $\\frac{a_1}{1-r}$입니다.',
+        formula: '\\lim_{n\\to\\infty} \\frac{a_1(1 - r^n)}{1 - r} = \\frac{a_1(1 - 0)}{1 - r} = \\frac{a_1}{1 - r}',
+        tip: '고3 수능 도형 프랙탈(닮음 도형 무한 넓이 합) 문제는 무조건 첫째 도형 넓이 $a_1$과 닮음비 제곱(공비 $r$)만 구해 $\\frac{a_1}{1-r}$에 넣으면 끝납니다.',
+      },
+      {
+        id: 'stage-3',
+        label: '3단계 · 자주 틀리는 함정',
+        heading: '$\\lim a_n = 0$ 이라고 해서 급수 $\\sum a_n$이 항상 수렴하는 것은 아닙니다',
+        body: '급수가 수렴하면 일반항 $a_n$은 반드시 $0$으로 갑니다(대우: $\\lim a_n \\neq 0$이면 급수는 무조건 발산). 하지만 반대로 $a_n = \\frac{1}{n}$처럼 $0$으로 가더라도 너무 천천히 줄어들면 합이 무한대로 발산할 수 있어요.',
+        formula: '\\sum_{n=1}^{\\infty} a_n \\text{ 수렴} \\implies \\lim_{n\\to\\infty} a_n = 0 \\quad (\\text{역은 거짓!})',
+        tip: '문제에서 급수가 수렴한다고 알려주면, 곧바로 $\\lim_{n\\to\\infty} a_n = 0$ 식을 세워서 미지수를 구하면 됩니다.',
+      },
+    ],
+    quizzes: [
+      {
+        id: 'ser-q1',
+        question: '등비급수 $\\sum_{n=1}^{\\infty} 3 \\cdot \\left(\\frac{1}{3}\\right)^{n-1}$의 합은?',
+        options: ['$\\frac{3}{2}$', '$3$', '$\\frac{9}{2}$', '$6$'],
+        correctIndex: 2,
+        explanation:
+          '첫째항 $a_1 = 3$, 공비 $r = \\frac{1}{3}$이므로 $|r|<1$을 만족합니다. 합은 $\\frac{3}{1 - 1/3} = \\frac{3}{2/3} = \\frac{9}{2}$입니다.',
+      },
+      {
+        id: 'ser-q2',
+        question: '급수 $\\sum_{n=1}^{\\infty} (a_n - 2)$가 수렴할 때, $\\lim_{n\\to\\infty} (3a_n + 1)$의 값은?',
+        options: ['3', '5', '7', '9'],
+        correctIndex: 2,
+        explanation:
+          '급수가 수렴하므로 일반항의 극한 $\\lim_{n\\to\\infty}(a_n - 2) = 0$입니다. 따라서 $\\lim_{n\\to\\infty} a_n = 2$이므로 $3(2) + 1 = 7$입니다.',
+      },
+    ],
+  },
+  {
+    id: 'advanced-diff',
+    track: 'calculus',
+    trackLabel: '미적분 (고3)',
+    unitNumber: '11',
+    gradeHint: '고3 미적분 개념 · 여러 가지 미분법',
+    title: '지수·로그·삼각함수와 합성함수의 미분',
+    subtitle: '자연상수 e의 마법과 겉미분 × 속미분(연쇄법칙)',
+    intuition:
+      '고2 수학 II에서는 $x^2, x^3$ 같은 다항식만 미분했다면, 고3 미적분에서는 $e^x, \\ln x, \\sin x$를 미분합니다. 특히 $e^x$는 "자신의 높이 = 자신의 접선 기울기"가 똑같아 공학에서 가장 사랑받는 함수예요.',
+    engineeringAnalogy:
+      '방사성 붕괴, 배터리 충전 곡선, 스프링 진동처럼 "현재 양에 비례해 변하는 모든 자연현상"은 $e^x$와 $\\sin x$의 미분방정식으로 풀립니다.',
+    keyFormulas: [
+      {label: '지수·로그 미분', math: '(e^x)\' = e^x, \\quad (\\ln x)\' = \\frac{1}{x}'},
+      {label: '삼각함수 미분', math: '(\\sin x)\' = \\cos x, \\quad (\\cos x)\' = -\\sin x'},
+      {label: '합성함수 미분 (연쇄법칙)', math: '\\{f(g(x))\}\' = f\'(g(x)) \\cdot g\'(x)'},
+    ],
+    stages: [
+      {
+        id: 'stage-1',
+        label: '1단계 · 직관 잡기',
+        heading: '시뮬레이터에서 $e^x$, $\\ln x$, $\\sin x$의 파란 곡선과 초록 도함수를 비교하세요',
+        body: '$y = e^x$ 탭에서는 파란 선과 초록 점선이 완전히 겹쳐서 어느 점을 찍어도 함숫값과 접선 기울기가 똑같습니다. $y = \\sin x$ 탭에서는 사인 곡선이 꼭대기($\\pi/2$)에 도달할 때 초록색 $\\cos x$가 정확히 $0$을 지나는 것을 확인할 수 있습니다.',
+        formula: '(e^x)\' = e^x, \\quad (\\sin x)\' = \\cos x',
+        tip: '자연상수 $e \\approx 2.718$은 바로 "원점 $(0, 1)$에서의 접선 기울기가 딱 $1$이 되도록 정한 특별한 밑"입니다.',
+      },
+      {
+        id: 'stage-2',
+        label: '2단계 · 공식 연결',
+        heading: '합성함수 미분은 양파 껍질 벗기듯 "겉미분 × 속미분"',
+        body: '기어가 맞물려 돌 때 큰 바퀴가 $2$배 돌고 작은 바퀴가 $3$배 돌면 전체 속도는 $2 \\times 3 = 6$배가 됩니다. 마찬가지로 $y = \\sin(3x^2)$을 미분할 때는 먼저 겉에 있는 $\\sin$을 미분해 $\\cos(3x^2)$을 쓰고, 뒤에 알맹이 $3x^2$을 미분한 $6x$를 곱해주면 됩니다.',
+        formula: '\\{\\sin(3x^2)\}\' = \\cos(3x^2) \\cdot 6x, \\quad (e^{2x})\' = e^{2x} \\cdot 2',
+        tip: '곱의 미분 $\\{f(x)g(x)\\}\' = f\'g + fg\'$ 과 몫의 미분 $\\left(\\frac{f}{g}\\right)\' = \\frac{f\'g - fg\'}{g^2}$도 꼭 함께 연습하세요.',
+      },
+      {
+        id: 'stage-3',
+        label: '3단계 · 자주 틀리는 함정',
+        heading: '$\\cos x$ 미분할 때 마이너스($-$) 부호와 $\\ln|x|$ 절댓값 주의하기',
+        body: '$\\sin x$는 미분하면 $+\\cos x$이지만, $\\cos x$는 $x=0$에서 내려가기 시작하므로 미분하면 $-\\sin x$로 마이너스가 붙습니다. 또 밑이 $e$가 아닌 $a^x$이나 $\\log_a x$를 미분할 때는 $\\ln a$가 곱해지거나 분모에 들어간다는 점도 자주 헷갈립니다.',
+        formula: '(a^x)\' = a^x \\ln a, \\quad (\\log_a x)\' = \\frac{1}{x \\ln a}',
+        tip: '이름이 "co-"로 시작하는 삼각함수($\\cos, \\cot, \\csc$)는 미분하면 항상 마이너스($-$)가 붙는다고 외우면 안 틀립니다!',
+      },
+    ],
+    quizzes: [
+      {
+        id: 'adiff-q1',
+        question: '함수 $f(x) = e^{2x} + \\sin(3x)$일 때, $f\'(0)$의 값은?',
+        options: ['1', '2', '3', '5'],
+        correctIndex: 3,
+        explanation:
+          "합성함수 미분(겉미분×속미분)을 적용하면 $f'(x) = 2e^{2x} + 3\\cos(3x)$입니다. $x=0$을 대입하면 $2e^0 + 3\\cos 0 = 2(1) + 3(1) = 5$입니다.",
+      },
+      {
+        id: 'adiff-q2',
+        question: '함수 $y = \\ln(x^2 + 1)$의 $x=1$에서의 미분계수는?',
+        options: ['$\\frac{1}{2}$', '$1$', '$2$', '$\\ln 2$'],
+        correctIndex: 1,
+        explanation:
+          "겉미분 $\\frac{1}{x^2+1}$에 속미분 $(x^2+1)' = 2x$를 곱하면 $y' = \\frac{2x}{x^2+1}$입니다. $x=1$을 대입하면 $\\frac{2}{2} = 1$입니다.",
+      },
+    ],
+  },
+  {
+    id: 'advanced-int',
+    track: 'calculus',
+    trackLabel: '미적분 (고3)',
+    unitNumber: '12',
+    gradeHint: '고3 미적분 개념 · 적분 기술',
+    title: '치환적분과 부분적분',
+    subtitle: '복잡한 식을 간단한 변수 u로 갈아끼우는 두 가지 적분 무기',
+    intuition:
+      '치환적분은 "복잡한 덩어리를 변수 $u$ 하나로 바꿔치기해서 넓이 모양을 펴는 것"이고, 부분적분은 "곱의 미분 공식을 거꾸로 돌려서 적분하기 쉬운 쪽만 적분하는 기술"입니다.',
+    engineeringAnalogy:
+      '신호처리에서 시간 축을 늘리거나 주파수 영역으로 바꿀 때(치환적분), 그리고 푸리에 변환으로 파동을 분해할 때(부분적분) 빠지지 않고 쓰입니다.',
+    keyFormulas: [
+      {label: '치환적분법', math: '\\int f(g(x))g\'(x)\\,dx = \\int f(u)\\,du \\quad (u = g(x))'},
+      {label: '부분적분법', math: '\\int u(x)v\'(x)\\,dx = u(x)v(x) - \\int u\'(x)v(x)\\,dx'},
+      {label: '로그·다항·삼각·지수 순서', math: '\\text{적분 쉬운 순(v\'): 지수 }\\to\\text{ 삼각 }\\to\\text{ 다항 }\\to\\text{ 로그 ("로다삼지")}'},
+    ],
+    stages: [
+      {
+        id: 'stage-1',
+        label: '1단계 · 직관 잡기',
+        heading: '치환적분에서 왜 $dx$ 대신 $\\frac{du}{g\'(x)}$를 바꿔 끼울까?',
+        body: '시뮬레이터에서 치환 배율 $k$ 슬라이더를 움직여 보세요. $u = kx$로 변수를 바꾸면 가로 적분 구간이 $k$배 늘어나는 대신 그래프의 높이가 $\\frac{1}{k}$배 낮아져야 파란 넓이와 초록 넓이가 똑같이 유지됩니다. 바로 그 가로-세로 보정 비율이 $du = g\'(x)\\,dx$입니다.',
+        formula: 'u = kx \\implies du = k\\,dx \\quad (\\text{가로 } k\\text{배 늘리면 높이 } \\frac{1}{k}\\text{배}) ',
+        tip: '피적분식 안에 어떤 식 $g(x)$와 그 식을 미분한 $g\'(x)$ 조각이 같이 보이면 100% 치환적분 신호입니다!',
+      },
+      {
+        id: 'stage-2',
+        label: '2단계 · 공식 연결',
+        heading: '부분적분은 "그적 - 인테그랄 미적" 리듬과 로다삼지 순서',
+        body: '$x e^x$처럼 성격이 다른 두 함수가 곱해져 있을 때는 부분적분을 씁니다. 미분하면 간단해지는 함수($x$)를 $u$(미분할 놈)로 두고, 적분해도 모양이 안 망가지는 함수($e^x$)를 $v\'$(적분할 놈)로 정하세요. 그다음 "[그대로 × 적분] - ∫ [미분 × 적분]" 순서로 적으면 됩니다.',
+        formula: '\\int x e^x\\,dx = x e^x - \\int 1\\cdot e^x\\,dx = x e^x - e^x + C',
+        tip: '적분할 놈($v\'$) 선택 우선순위는 지수($e^x$) > 삼각($\\sin x$) > 다항($x$) > 로그($\\ln x$) 순입니다. 거꾸로 미분할 놈은 "로·다·삼·지" 앞쪽!',
+      },
+      {
+        id: 'stage-3',
+        label: '3단계 · 자주 틀리는 함정',
+        heading: '정적분에서 치환적분할 때 위끝·아래끝 구간도 반드시 $u$값으로 바꾸세요',
+        body: '부정적분에서는 마지막에 $u$를 다시 $x$ 식으로 돌려놓으면 되지만, 정적분 $\\int_a^b$에서는 변수만 $u$로 바꾸고 위끝 $b$, 아래끝 $a$를 그대로 두면 오답이 됩니다. $x=a \\to u=g(a)$, $x=b \\to u=g(b)$로 구간도 같이 갈아끼우세요.',
+        formula: '\\int_a^b f(g(x))g\'(x)\\,dx = \\int_{g(a)}^{g(b)} f(u)\\,du',
+        tip: '분수식 $\\int \\frac{f\'(x)}{f(x)}\\,dx$ 꼴은 치환적분의 특수 케이스로 곧바로 $\\ln|f(x)| + C$가 되니 한눈에 알아보면 계산이 빨라집니다.',
+      },
+    ],
+    quizzes: [
+      {
+        id: 'aint-q1',
+        question: '정적분 $\\int_0^1 2x e^{x^2}\\,dx$의 값은?',
+        options: ['$e$', '$e - 1$', '$2e$', '$e^2 - 1$'],
+        correctIndex: 1,
+        explanation:
+          '$u = x^2$으로 치환하면 $du = 2x\\,dx$이고, 구간은 $x=0 \\to u=0$, $x=1 \\to u=1$입니다. 따라서 $\\int_0^1 e^u\\,du = [e^u]_0^1 = e - 1$입니다.',
+      },
+      {
+        id: 'aint-q2',
+        question: '부정적분 $\\int \\ln x\\,dx$를 부분적분으로 계산한 결과는? (단, $C$는 적분상수)',
+        options: [
+          '$\\frac{1}{x} + C$',
+          '$x\\ln x + C$',
+          '$x\\ln x - x + C$',
+          '$x\\ln x + x + C$',
+        ],
+        correctIndex: 2,
+        explanation:
+          '$1 \\cdot \\ln x$로 보고 $u = \\ln x,\\; v\' = 1$로 두면 $u\' = \\frac{1}{x},\\; v = x$입니다. 부분적분으로 $x\\ln x - \\int x \\cdot \\frac{1}{x}\\,dx = x\\ln x - x + C$가 됩니다.',
       },
     ],
   },

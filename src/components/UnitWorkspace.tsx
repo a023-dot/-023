@@ -5,6 +5,11 @@ import {MathFormula, RichMathText} from './MathText';
 import {ExpLogSimulator, SequencesSimulator, TrigGraphSimulator} from './simulations/Math1Simulations';
 import {DerivativeSimulator, IntegralSimulator, LimitsSimulator} from './simulations/Math2Simulations';
 import {ConicsSimulator, LawSinCosSimulator, VectorsSimulator} from './simulations/GeometrySimulations';
+import {
+  AdvancedDiffSimulator,
+  AdvancedIntSimulator,
+  SeriesLimitSimulator,
+} from './simulations/CalculusSimulations';
 
 interface UnitWorkspaceProps {
   unit: MathUnit;
@@ -58,6 +63,12 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
         return <ConicsSimulator />;
       case 'vectors':
         return <VectorsSimulator />;
+      case 'series-limit':
+        return <SeriesLimitSimulator />;
+      case 'advanced-diff':
+        return <AdvancedDiffSimulator />;
+      case 'advanced-int':
+        return <AdvancedIntSimulator />;
       default:
         return null;
     }

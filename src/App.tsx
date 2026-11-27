@@ -79,8 +79,8 @@ export default function App() {
             공대생의 수학노트
           </button>
 
-          {/* Zone 2: 4 concise single-line text links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+          {/* Zone 2: 5 concise single-line text links */}
+          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
             <button
               type="button"
               onClick={() => handleNavTrack('all')}
@@ -114,6 +114,17 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => handleNavTrack('calculus')}
+              className={`hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
+                (!activeUnit && trackFilter === 'calculus') || activeUnit?.track === 'calculus'
+                  ? 'text-blue-700 underline'
+                  : ''
+              }`}
+            >
+              미적분 (고3)
+            </button>
+            <button
+              type="button"
               onClick={() => handleNavTrack('geometry')}
               className={`hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
                 (!activeUnit && trackFilter === 'geometry') || activeUnit?.track === 'geometry'
@@ -121,7 +132,7 @@ export default function App() {
                   : ''
               }`}
             >
-              기하 정복
+              기하 (고3)
             </button>
           </nav>
 
@@ -203,7 +214,7 @@ export default function App() {
       {/* Quiet Editorial Footer */}
       <footer className="border-t border-slate-200 bg-white mt-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-          <span>공대생의 수학노트 · 2026 고등학교 수학 I · 수학 II · 기하 학습 가이드</span>
+          <span>공대생의 수학노트 · 2026 고2 수학 I·II · 고3 미적분·기하 학습 가이드</span>
           <div className="flex items-center gap-5">
             <button
               type="button"
@@ -221,10 +232,17 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => handleNavTrack('calculus')}
+              className="hover:text-slate-800 transition-colors"
+            >
+              미적분 (고3)
+            </button>
+            <button
+              type="button"
               onClick={() => handleNavTrack('geometry')}
               className="hover:text-slate-800 transition-colors"
             >
-              기하 정복
+              기하 (고3)
             </button>
           </div>
         </div>
